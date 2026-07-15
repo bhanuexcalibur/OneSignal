@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneSignal &times; Bhanu Excalibur &middot; Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:       #08090b;
+  --bg2:      #0d0f13;
+  --bg3:      #12151b;
+  --bg4:      #181c25;
+  --bg5:      #1f2430;
+  --bdr:      rgba(255,255,255,0.07);
+  --bmd:      rgba(255,255,255,0.13);
+  --blg:      rgba(255,255,255,0.22);
+  --t1:       #eef0f4;
+  --t2:       #8b8f9c;
+  --t3:       #4b4f5c;
+  --coral:      #ff6a5e;
+  --coral-dim:  rgba(255,106,94,0.10);
+  --coral-glow: rgba(255,106,94,0.24);
+  --coral-t:    #ffab9f;
+  --blue:       #5ea1ff;
+  --blue-dim:   rgba(94,161,255,0.10);
+  --blue-glow:  rgba(94,161,255,0.22);
+  --blue-t:     #a8caff;
+  --green:      #63d99a;
+  --green-dim:  rgba(99,217,154,0.10);
+  --green-t:    #9ce8bd;
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:'Manrope',system-ui,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--coral-dim);color:var(--t1);}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+.em{font-family:'JetBrains Mono',monospace;}
+.serif{font-family:'Newsreader',serif;font-style:italic;font-weight:400;}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(8,9,11,0.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--bdr);}
+.nav-i{max-width:1080px;margin:0 auto;padding:0 28px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--t1);}
+.nav-brand .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);
+  box-shadow:0 0 10px var(--coral-glow);}
+.nav-brand b{font-weight:700;}
+.nav-brand span{color:var(--t3);font-family:'JetBrains Mono',monospace;font-size:12px;}
+.nav-links{display:flex;gap:26px;font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  letter-spacing:0.03em;color:var(--t2);}
+.nav-links a{transition:color .15s;}
+.nav-links a:hover{color:var(--coral-t);}
+@media(max-width:700px){.nav-links{display:none;}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+
+/* ---------- hero ---------- */
+.hero{padding:150px 0 70px;border-bottom:1px solid var(--bdr);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-200px;right:-180px;width:520px;height:520px;
+  background:radial-gradient(circle,var(--coral-dim),transparent 70%);pointer-events:none;}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--coral-t);margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.hero-eyebrow::before{content:'';width:16px;height:1px;background:var(--coral-t);}
+.hero-hed{font-family:'Newsreader',serif;font-style:italic;font-weight:400;
+  font-size:clamp(30px,5vw,52px);line-height:1.12;letter-spacing:-0.01em;color:var(--t1);
+  max-width:840px;margin-bottom:20px;}
+.hero-sub{font-size:16px;line-height:1.7;color:var(--t2);max-width:640px;margin-bottom:44px;}
+
+/* ---------- hero widget ---------- */
+.mcp{background:var(--bg3);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);}
+.mcp-top{display:flex;align-items:center;justify-content:space-between;
+  padding:13px 18px;border-bottom:1px solid var(--bdr);background:var(--bg2);}
+.mcp-top-l{display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.06em;color:var(--t3);}
+.mcp-dots{display:flex;gap:5px;}
+.mcp-dots span{width:8px;height:8px;border-radius:50%;background:var(--bg5);}
+.mcp-live{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;letter-spacing:0.08em;color:var(--green-t);}
+.mcp-live i{width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green-dim);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+.mcp-body{display:grid;grid-template-columns:1fr 1.15fr;min-height:280px;}
+@media(max-width:720px){.mcp-body{grid-template-columns:1fr;}}
+.mcp-prompt{padding:26px 24px;border-right:1px solid var(--bdr);display:flex;flex-direction:column;justify-content:space-between;}
+@media(max-width:720px){.mcp-prompt{border-right:none;border-bottom:1px solid var(--bdr);}}
+.mcp-prompt-lab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:14px;}
+.mcp-prompt-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:10px;padding:16px;min-height:96px;}
+.mcp-prompt-text{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;color:var(--t1);}
+.mcp-caret{display:inline-block;width:7px;height:15px;background:var(--coral);margin-left:2px;
+  animation:blink 0.9s steps(1) infinite;vertical-align:-2px;}
+@keyframes blink{50%{opacity:0;}}
+.mcp-agents{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;}
+.mcp-agent-chip{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.03em;
+  color:var(--t3);border:1px solid var(--bdr);border-radius:20px;padding:4px 10px;}
+.mcp-replay{margin-top:18px;align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:0.05em;color:var(--t2);background:transparent;border:1px solid var(--bmd);
+  border-radius:20px;padding:7px 14px;cursor:pointer;transition:all .15s;}
+.mcp-replay:hover{border-color:var(--coral);color:var(--coral-t);}
+.mcp-steps{padding:22px 22px;display:flex;flex-direction:column;gap:9px;}
+.mcp-step{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:10px;
+  border:1px solid var(--bdr);background:var(--bg2);opacity:0.35;transform:translateX(6px);
+  transition:opacity .45s ease,transform .45s ease,border-color .45s ease,background .45s ease;}
+.mcp-step.on{opacity:1;transform:translateX(0);border-color:var(--bmd);background:var(--bg4);}
+.mcp-step.done{opacity:1;transform:translateX(0);}
+.mcp-step-ico{width:24px;height:24px;border-radius:7px;background:var(--bg5);display:flex;
+  align-items:center;justify-content:center;flex-shrink:0;font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--t3);transition:all .3s;}
+.mcp-step.on .mcp-step-ico,.mcp-step.done .mcp-step-ico{background:var(--coral-dim);color:var(--coral-t);}
+.mcp-step-tx{flex:1;}
+.mcp-step-t{font-size:12.5px;color:var(--t1);font-weight:600;}
+.mcp-step-d{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--t3);margin-top:1px;}
+.mcp-result{margin-top:4px;padding:11px 13px;border-radius:10px;border:1px dashed var(--bdr);
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);opacity:0;transform:translateY(6px);
+  transition:opacity .5s ease,transform .5s ease;}
+.mcp-result.on{opacity:1;transform:translateY(0);color:var(--green-t);border-color:rgba(99,217,154,0.3);}
+.mcp-cap{font-size:13px;color:var(--t2);line-height:1.7;margin-top:22px;max-width:640px;}
+.mcp-cap b{color:var(--t1);font-weight:600;}
+
+/* ---------- sections ---------- */
+.part{padding:78px 0;border-bottom:1px solid var(--bdr);}
+.part-kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:16px;}
+.part-h{font-family:'Newsreader',serif;font-style:italic;font-weight:400;
+  font-size:clamp(24px,3.4vw,34px);line-height:1.24;color:var(--t1);max-width:760px;margin-bottom:18px;}
+.part-lede{font-size:15.5px;color:var(--t2);line-height:1.75;max-width:680px;margin-bottom:16px;}
+.part-lede b{color:var(--t1);font-weight:600;}
+.part-lede a{color:var(--coral-t);border-bottom:1px solid rgba(255,106,94,0.3);}
+
+/* ---------- audit table ---------- */
+.audit-grid{margin-top:34px;border:1px solid var(--bdr);border-radius:14px;overflow:hidden;}
+.audit-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--bdr);}
+.audit-row:first-child{border-top:none;background:var(--bg2);}
+@media(max-width:760px){.audit-row{grid-template-columns:1fr;}}
+.audit-cell{padding:16px 18px;}
+.audit-row:first-child .audit-cell{font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);}
+.audit-cell+.audit-cell{border-left:1px solid var(--bdr);}
+@media(max-width:760px){.audit-cell+.audit-cell{border-left:none;border-top:1px solid var(--bdr);}}
+.audit-cell .lab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.06em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:6px;display:none;}
+@media(max-width:760px){.audit-cell .lab{display:block;}.audit-row:first-child{display:none;}}
+.audit-cell p{font-size:13.5px;color:var(--t2);line-height:1.6;}
+.audit-cell .feat{font-family:'Newsreader',serif;font-style:italic;font-size:16px;color:var(--t1);}
+.audit-thesis{margin-top:28px;padding:20px 22px;border-left:2px solid var(--coral);
+  background:var(--coral-dim);border-radius:0 10px 10px 0;font-size:14.5px;color:var(--t1);line-height:1.7;max-width:700px;}
+
+/* ---------- ladder ---------- */
+.ladder{margin-top:38px;display:flex;gap:10px;flex-wrap:wrap;}
+.rung{flex:1;min-width:150px;padding:16px 15px;border:1px solid var(--bdr);border-radius:12px;
+  background:var(--bg2);cursor:pointer;transition:all .2s;}
+.rung:hover{border-color:var(--bmd);}
+.rung.active{border-color:var(--coral);background:var(--bg3);box-shadow:0 0 0 1px var(--coral-glow);}
+.rung-n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);margin-bottom:8px;}
+.rung.active .rung-n{color:var(--coral-t);}
+.rung-t{font-size:13.5px;font-weight:700;color:var(--t1);line-height:1.3;}
+.ladder-panel{margin-top:20px;border:1px solid var(--bdr);border-radius:14px;background:var(--bg2);
+  padding:26px 26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+@media(max-width:700px){.ladder-panel{grid-template-columns:1fr;}}
+.ladder-col .lab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:8px;}
+.ladder-col.you .lab{color:var(--blue-t);}
+.ladder-col.ai .lab{color:var(--coral-t);}
+.ladder-col p{font-size:14px;color:var(--t1);line-height:1.65;}
+.ladder-note{margin-top:20px;font-size:13.5px;color:var(--t2);line-height:1.7;max-width:680px;}
+
+/* ---------- plan ---------- */
+.plan{margin-top:36px;display:flex;flex-direction:column;gap:0;}
+.plan-row{display:grid;grid-template-columns:100px 1fr 1fr;gap:20px;padding:20px 0;
+  border-top:1px solid var(--bdr);}
+.plan-row:first-child{border-top:none;}
+@media(max-width:700px){.plan-row{grid-template-columns:1fr;gap:8px;}}
+.plan-wk{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--t3);letter-spacing:0.04em;padding-top:2px;}
+.plan-track{padding:12px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--bdr);}
+.plan-track .lab{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.08em;
+  text-transform:uppercase;margin-bottom:6px;}
+.plan-track.dev .lab{color:var(--blue-t);}
+.plan-track.mkt .lab{color:var(--coral-t);}
+.plan-track p{font-size:13.5px;color:var(--t1);line-height:1.55;}
+
+/* ---------- faq ---------- */
+.faq{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:760px){.faq{grid-template-columns:1fr;}}
+.faq-card{padding:18px 19px;border:1px solid var(--bdr);border-radius:12px;background:var(--bg2);}
+.faq-q{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:8px;}
+.faq-a{font-size:13.5px;color:var(--t2);line-height:1.6;}
+.faq-flag{display:inline-block;margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  letter-spacing:0.05em;color:var(--gold,#f3b94c);background:rgba(243,185,76,0.1);border-radius:5px;
+  padding:2px 7px;}
+
+/* ---------- battlecard ---------- */
+.bc{margin-top:44px;border:1px solid var(--bdr);border-radius:14px;overflow-x:auto;}
+.bc-h3{font-size:16px;font-weight:700;color:var(--t1);margin:0 0 14px;}
+.bc table{width:100%;border-collapse:collapse;min-width:640px;}
+.bc th,.bc td{padding:13px 16px;text-align:left;font-size:13px;border-top:1px solid var(--bdr);}
+.bc th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--t3);border-top:none;background:var(--bg2);}
+.bc td{color:var(--t2);line-height:1.5;}
+.bc td.tool{color:var(--t1);font-weight:700;font-family:'Newsreader',serif;font-style:italic;font-size:15px;}
+.bc tr:nth-child(2) td.tool{color:var(--coral-t);}
+.bc-note{font-size:12.5px;color:var(--t3);margin-top:12px;}
+
+/* ---------- rewrite ---------- */
+.rewrite-grid{margin-top:34px;display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch;gap:0;}
+@media(max-width:760px){.rewrite-grid{grid-template-columns:1fr;}}
+.rewrite-card{padding:24px 22px;border:1px solid var(--bdr);border-radius:14px;background:var(--bg2);}
+.rewrite-card.proposed{background:var(--coral-dim);border-color:rgba(255,106,94,0.28);}
+.rewrite-lab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:12px;}
+.rewrite-card.proposed .rewrite-lab{color:var(--coral-t);}
+.rewrite-hed{font-size:20px;font-weight:700;color:var(--t1);line-height:1.3;margin-bottom:10px;}
+.rewrite-hed.serif{font-family:'Newsreader',serif;font-style:italic;font-weight:500;font-size:23px;}
+.rewrite-sub{font-size:13.5px;color:var(--t2);line-height:1.6;}
+.rewrite-arrow{display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--t3);}
+@media(max-width:760px){.rewrite-arrow{transform:rotate(90deg);padding:10px 0;}}
+.rewrite-why{margin-top:22px;font-size:13.5px;color:var(--t2);line-height:1.7;max-width:700px;}
+.rewrite-why b{color:var(--t1);font-weight:700;}
+
+/* ---------- scorecard ---------- */
+.score-grid{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:760px){.score-grid{grid-template-columns:1fr;}}
+.score-col{padding:20px 19px;border:1px solid var(--bdr);border-radius:13px;background:var(--bg2);}
+.score-lab{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.08em;
+  text-transform:uppercase;margin-bottom:14px;}
+.score-lab.dev{color:var(--blue-t);}
+.score-lab.mkt{color:var(--coral-t);}
+.score-lab.biz{color:var(--green-t);}
+.score-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.score-list li{border-top:1px solid var(--bdr);padding-top:11px;}
+.score-list li:first-child{border-top:none;padding-top:0;}
+.score-list .m{display:block;font-size:13.5px;font-weight:700;color:var(--t1);margin-bottom:3px;}
+.score-list .d{display:block;font-size:12px;color:var(--t3);line-height:1.5;}
+.score-note{margin-top:22px;font-size:13.5px;color:var(--t2);line-height:1.7;max-width:680px;}
+
+/* ---------- objections ---------- */
+.obj{margin-top:44px;}
+.obj-grid{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:760px){.obj-grid{grid-template-columns:1fr;}}
+.obj-card{padding:17px 18px;border:1px solid var(--bdr);border-radius:12px;background:var(--bg2);}
+.obj-q{font-family:'Newsreader',serif;font-style:italic;font-size:16px;color:var(--coral-t);margin-bottom:9px;}
+.obj-a{font-size:13.5px;color:var(--t2);line-height:1.6;}
+
+/* ---------- developer quickstart ---------- */
+.devkit-grid{margin-top:34px;display:grid;grid-template-columns:1fr 1.15fr;gap:16px;}
+@media(max-width:800px){.devkit-grid{grid-template-columns:1fr;}}
+.oauth-flow{padding:22px 20px;border:1px solid var(--bdr);border-radius:14px;background:var(--bg2);}
+.oauth-lab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:16px;}
+.oauth-steps{display:flex;flex-direction:column;align-items:stretch;}
+.oauth-step{display:flex;align-items:center;gap:11px;font-size:13.5px;color:var(--t1);
+  background:var(--bg3);border:1px solid var(--bdr);border-radius:9px;padding:11px 13px;}
+.oauth-step .n{width:20px;height:20px;border-radius:6px;background:var(--blue-dim);color:var(--blue-t);
+  display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;
+  font-size:11px;flex-shrink:0;}
+.oauth-arrow{text-align:center;color:var(--t3);font-size:13px;padding:5px 0;}
+.code-block{padding:20px 20px;border:1px solid var(--bdr);border-radius:14px;background:var(--bg3);overflow-x:auto;}
+.code-lab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:14px;}
+.code-block pre{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;color:var(--blue-t);
+  white-space:pre;}
+.devkit-note{margin-top:22px;font-size:13.5px;color:var(--t2);line-height:1.7;max-width:700px;}
+
+/* ---------- proof ---------- */
+.proof-grid{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:760px){.proof-grid{grid-template-columns:1fr;}}
+.proof-card{padding:22px 20px;border:1px solid var(--bdr);border-radius:14px;background:var(--bg2);}
+.proof-num{font-family:'Newsreader',serif;font-style:italic;font-size:34px;color:var(--green-t);margin-bottom:8px;}
+.proof-co{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:6px;}
+.proof-d{font-size:12.5px;color:var(--t3);line-height:1.55;}
+.proof-asset{margin-top:30px;padding:22px 24px;border:1px solid var(--bdr);border-radius:14px;
+  background:linear-gradient(160deg,var(--bg3),var(--bg2));}
+.proof-asset .lab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:10px;}
+.proof-asset h4{font-family:'Newsreader',serif;font-style:italic;font-weight:500;font-size:19px;
+  color:var(--t1);margin-bottom:10px;}
+.proof-asset p{font-size:13.5px;color:var(--t2);line-height:1.65;}
+
+/* ---------- work ---------- */
+.work-grid{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:860px){.work-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.work-grid{grid-template-columns:1fr;}}
+.wcard{padding:20px 19px;border:1px solid var(--bdr);border-radius:13px;background:var(--bg2);
+  transition:all .2s;display:block;}
+.wcard:hover{border-color:var(--bmd);transform:translateY(-2px);}
+.wcard .tag{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.06em;
+  text-transform:uppercase;color:var(--t3);margin-bottom:10px;}
+.wcard h4{font-family:'Newsreader',serif;font-style:italic;font-weight:500;font-size:19px;
+  color:var(--t1);margin-bottom:8px;}
+.wcard p{font-size:12.5px;color:var(--t3);line-height:1.55;margin-bottom:14px;}
+.wcard .go{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--coral-t);
+  display:flex;align-items:center;gap:6px;}
+.wcard .go svg{width:11px;height:11px;transition:transform .2s;}
+.wcard:hover .go svg{transform:translate(2px,-2px);}
+
+/* ---------- footer ---------- */
+.foot{padding:56px 0 44px;}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;}
+.foot-name{font-family:'Newsreader',serif;font-style:italic;font-size:24px;color:var(--t1);margin-bottom:6px;}
+.foot-role{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--t3);}
+.foot-links{display:flex;gap:10px;flex-wrap:wrap;}
+.foot-link{display:flex;align-items:center;gap:7px;padding:9px 15px;border:1px solid var(--bdr);
+  border-radius:20px;font-size:12.5px;color:var(--t2);transition:all .15s;}
+.foot-link:hover{border-color:var(--coral);color:var(--coral-t);}
+.foot-link svg{width:14px;height:14px;}
+.foot-note{margin-top:36px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);
+  border-top:1px solid var(--bdr);padding-top:20px;}
+
+@media(max-width:600px){
+  .hero{padding:120px 0 50px;}
+  .part{padding:56px 0;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-i">
+    <a href="#top" class="nav-brand"><span class="dot"></span><b>Bhanu Excalibur</b><span>&nbsp;&times;&nbsp;OneSignal</span></a>
+    <div class="nav-links">
+      <a href="#audit">Audit</a>
+      <a href="#ladder">Ladder</a>
+      <a href="#plan">Plan</a>
+      <a href="#scorecard">Metrics</a>
+      <a href="#enablement">Enablement</a>
+      <a href="#proof">Proof</a>
+      <a href="#work">Work</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-eyebrow rv">Proof of Work &middot; Product Marketing Manager &middot; OneSignal</div>
+    <h1 class="hero-hed rv">How I&rsquo;d launch OneSignal AI: the ladder, not the leap.</h1>
+    <p class="hero-sub rv">OneSignal opened OneSignal AI and the MCP Server to every account this week. Here&rsquo;s how I&rsquo;d launch it, and measure it, for two audiences reading the same release differently.</p>
+
+    <div class="mcp rv" id="mcpWidget">
+      <div class="mcp-top">
+        <div class="mcp-top-l"><div class="mcp-dots"><span></span><span></span><span></span></div>onesignal &middot; mcp server</div>
+        <div class="mcp-live"><i></i>OPEN BETA</div>
+      </div>
+      <div class="mcp-body">
+        <div class="mcp-prompt">
+          <div>
+            <div class="mcp-prompt-lab">Prompt, from Claude</div>
+            <div class="mcp-prompt-box">
+              <span class="mcp-prompt-text" id="mcpText"></span><span class="mcp-caret"></span>
+            </div>
+            <div class="mcp-agents">
+              <span class="mcp-agent-chip">Claude</span>
+              <span class="mcp-agent-chip">ChatGPT</span>
+              <span class="mcp-agent-chip">Cursor</span>
+              <span class="mcp-agent-chip">Copilot</span>
+            </div>
+          </div>
+          <button class="mcp-replay" id="mcpReplay">Run again</button>
+        </div>
+        <div class="mcp-steps" id="mcpSteps">
+          <div class="mcp-step" data-i="1"><div class="mcp-step-ico">1</div><div class="mcp-step-tx"><div class="mcp-step-t">Query behavior data</div><div class="mcp-step-d">reads drop-off from the warehouse</div></div></div>
+          <div class="mcp-step" data-i="2"><div class="mcp-step-ico">2</div><div class="mcp-step-tx"><div class="mcp-step-t">Build the segment</div><div class="mcp-step-d">signed up, no activation event, 7d</div></div></div>
+          <div class="mcp-step" data-i="3"><div class="mcp-step-ico">3</div><div class="mcp-step-tx"><div class="mcp-step-t">Draft push + email copy</div><div class="mcp-step-d">on brand voice, awaiting review</div></div></div>
+          <div class="mcp-step" data-i="4"><div class="mcp-step-ico">4</div><div class="mcp-step-tx"><div class="mcp-step-t">Schedule the Journey</div><div class="mcp-step-d">two-step, 24h delay between sends</div></div></div>
+          <div class="mcp-result" id="mcpResult">Segment built: 2,412 users &middot; Journey scheduled, awaiting your approval to go live.</div>
+        </div>
+      </div>
+    </div>
+    <p class="mcp-cap rv">This is close to the actual workflow OneSignal describes for its MCP Server: an agent reads behavioral data, builds a segment, drafts the message, and schedules the send, inside guardrails a marketer sets. <b>The interaction above is a simplified illustration of that flow, not a live connection to OneSignal.</b></p>
+  </div>
+</section>
+
+<section class="part" id="audit">
+  <div class="wrap">
+    <div class="part-kicker rv">01 &middot; The audit</div>
+    <h2 class="part-h rv">The release reads like a beta flag. It's actually a category move.</h2>
+    <p class="part-lede rv">The announcement reads like engineering wrote it: open beta, OAuth, MCP spec, tool scopes. That buries the real news. OneSignal isn't adding a copy assistant, it's proposing a new relationship with marketers, a shift CEO George Deglin frames as moving <span class="serif" style="font-size:15px;">&ldquo;from marketers operating software to software operating the customer lifecycle.&rdquo;</span> That's a positioning claim, and it needs different selling for the two people who'll actually read this.</p>
+
+    <div class="audit-grid rv">
+      <div class="audit-row">
+        <div class="audit-cell">What shipped</div>
+        <div class="audit-cell">What a developer hears</div>
+        <div class="audit-cell">What a marketer hears</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-cell"><span class="lab">What shipped</span><span class="feat">OneSignal MCP Server</span></div>
+        <div class="audit-cell"><span class="lab">Developer</span><p>Another integration to evaluate. Is it OAuth-scoped, what tools does it expose, can I trust an agent with a production send.</p></div>
+        <div class="audit-cell"><span class="lab">Marketer</span><p>Nothing, unless someone translates it. MCP is not a word most marketers have a reason to know yet.</p></div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-cell"><span class="lab">What shipped</span><span class="feat">OneSignal AI assistant</span></div>
+        <div class="audit-cell"><span class="lab">Developer</span><p>A dashboard feature. Not their problem to evaluate, but they'll be asked to explain the API surface underneath it.</p></div>
+        <div class="audit-cell"><span class="lab">Marketer</span><p>Genuinely exciting, and genuinely a trust question. Who approves the send it drafts.</p></div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-cell"><span class="lab">What shipped</span><span class="feat">Autonomous Lifecycle Marketing vision</span></div>
+        <div class="audit-cell"><span class="lab">Developer</span><p>Sounds like a slide, not a spec. Doesn't change what they build this quarter.</p></div>
+        <div class="audit-cell"><span class="lab">Marketer</span><p>The actual pitch, if it's told as a ladder they can climb one rung at a time, not a leap to full autonomy.</p></div>
+      </div>
+    </div>
+
+    <div class="audit-thesis rv">My thesis: one narrative, two entry points. Developers need trust and control, proven by the MCP tool scope. Marketers need the ladder shown, not described. Everything below aims both at the same place: rung two feels safe, rung five feels earned.</div>
+  </div>
+</section>
+
+<section class="part" id="rewrite">
+  <div class="wrap">
+    <div class="part-kicker rv">02 &middot; The rewrite</div>
+    <h2 class="part-h rv">Auditing the message is easy. Here's the rewrite.</h2>
+    <p class="part-lede rv">"Autonomous Lifecycle Marketing" is a strong internal name and a cold hero line. It describes the system, not what a marketer gets. Here's the swap I'd pitch first, reconstructed from how the announcement itself reads, not scraped from a live page.</p>
+
+    <div class="rewrite-grid rv">
+      <div class="rewrite-card current">
+        <div class="rewrite-lab">Current, as the announcement reads</div>
+        <div class="rewrite-hed">Autonomous Lifecycle Marketing</div>
+        <p class="rewrite-sub">A self-improving platform that plans and executes messaging campaigns that onboard, engage, and retain a brand's users.</p>
+      </div>
+      <div class="rewrite-arrow">&rarr;</div>
+      <div class="rewrite-card proposed">
+        <div class="rewrite-lab">Proposed hero</div>
+        <div class="rewrite-hed serif">Your first AI teammate for customer engagement.</div>
+        <p class="rewrite-sub">Build, personalize, and launch omnichannel campaigns with AI, while you stay in control of every send.</p>
+      </div>
+    </div>
+    <p class="rewrite-why rv"><b>Why the swap:</b> "Autonomous Lifecycle Marketing" names the system. "Teammate" names the relationship, and it's a word marketers already use for tools they trust. "While you stay in control" answers the trust question before anyone has to ask it in a sales call.</p>
+  </div>
+</section>
+
+<section class="part" id="ladder">
+  <div class="wrap">
+    <div class="part-kicker rv">03 &middot; The ladder</div>
+    <h2 class="part-h rv">OneSignal is asking marketers to climb a ladder. Most of the copy only shows the top rung.</h2>
+    <p class="part-lede rv">In OneSignal's own framing, autonomy is earned in stages, not switched on. I've rebuilt that ladder below as the interactive artifact I think the launch page is missing. Click a rung to see who's actually doing the work at each stage.</p>
+
+    <div class="ladder rv" id="ladderRungs">
+      <div class="rung active" data-r="0"><div class="rung-n">RUNG 1</div><div class="rung-t">Manual dashboard</div></div>
+      <div class="rung" data-r="1"><div class="rung-n">RUNG 2</div><div class="rung-t">AI assistance</div></div>
+      <div class="rung" data-r="2"><div class="rung-n">RUNG 3</div><div class="rung-t">Proactive expert assistance</div></div>
+      <div class="rung" data-r="3"><div class="rung-n">RUNG 4</div><div class="rung-t">Delegated agentic autopilot</div></div>
+      <div class="rung" data-r="4"><div class="rung-n">RUNG 5</div><div class="rung-t">Full operator</div></div>
+    </div>
+
+    <div class="ladder-panel rv">
+      <div class="ladder-col you">
+        <div class="lab">You do</div>
+        <p id="ladderYou">Build every segment, write every message, schedule every send. OneSignal is delivery infrastructure underneath your decisions.</p>
+      </div>
+      <div class="ladder-col ai">
+        <div class="lab">OneSignal AI does</div>
+        <p id="ladderAi">Delivers what you built, reliably, across push, email, SMS, and in-app. No opinions yet.</p>
+      </div>
+    </div>
+
+    <p class="ladder-note rv">Sell rung two on its own to a team that's never trusted AI with a send, and it reads as a gimmick. Sell rung five to that same team as the headline, and it reads as a promise they don't believe. The ladder only works as a launch narrative if someone shows the middle rungs, which is exactly what a one-pager and a webinar can do that a changelog can't.</p>
+  </div>
+</section>
+
+<section class="part" id="plan">
+  <div class="wrap">
+    <div class="part-kicker rv">04 &middot; The six weeks</div>
+    <h2 class="part-h rv">Two audiences, one release. Here's the plan I'd run around it.</h2>
+    <p class="part-lede rv">Same launch, two tracks running in parallel: a developer track built on trust and inspectability, a marketer track built on the ladder. They meet at week six with a shared case study.</p>
+
+    <div class="plan rv">
+      <div class="plan-row">
+        <div class="plan-wk">WEEK 1</div>
+        <div class="plan-track dev"><div class="lab">Developer track</div><p>MCP quickstart doc, tool-scope reference, and an OAuth trust FAQ, seeded to the SDK changelog and dev newsletter.</p></div>
+        <div class="plan-track mkt"><div class="lab">Marketer track</div><p>In-app nudge for accounts still on rung one: a 90-second look at what OneSignal AI drafts, not sends, this week.</p></div>
+      </div>
+      <div class="plan-row">
+        <div class="plan-wk">WEEK 2</div>
+        <div class="plan-track dev"><div class="lab">Developer track</div><p>Integration guides for Claude, Cursor, and Copilot against the MCP Server, paired with the existing AI-prompt SDK files for Android, iOS, and Flutter.</p></div>
+        <div class="plan-track mkt"><div class="lab">Marketer track</div><p>Ladder one-pager ships to lifecycle and growth teams: what rung you're on today, what rung two actually asks you to trust.</p></div>
+      </div>
+      <div class="plan-row">
+        <div class="plan-wk">WEEK 3</div>
+        <div class="plan-track dev"><div class="lab">Developer track</div><p>Technical FAQ and a security-review packet for teams whose IT will ask before an agent touches production sends.</p></div>
+        <div class="plan-track mkt"><div class="lab">Marketer track</div><p>Sales enablement: updated one-pager, objection cards, and the competitive battlecard below go to the field.</p></div>
+      </div>
+      <div class="plan-row">
+        <div class="plan-wk">WEEK 4</div>
+        <div class="plan-track dev"><div class="lab">Developer track</div><p>Dev community seeding: a build log post showing an actual agent workflow end to end, drop-off to scheduled send.</p></div>
+        <div class="plan-track mkt"><div class="lab">Marketer track</div><p>Webinar: "The ladder, not the leap," walking rung one through rung three with a live OneSignal AI demo.</p></div>
+      </div>
+      <div class="plan-row">
+        <div class="plan-wk">WEEK 5</div>
+        <div class="plan-track dev"><div class="lab">Developer track</div><p>Office hours for early MCP adopters, feeding real objections back into the FAQ before the wider push.</p></div>
+        <div class="plan-track mkt"><div class="lab">Marketer track</div><p>Case study drafts go out for review, built around verified outcomes from Cashea, letgo, and BetterMe.</p></div>
+      </div>
+      <div class="plan-row">
+        <div class="plan-wk">WEEK 6</div>
+        <div class="plan-track dev"><div class="lab">Developer track</div><p>Publish the build log and a public MCP tool reference. Developer trust becomes the asset marketers cite next.</p></div>
+        <div class="plan-track mkt"><div class="lab">Marketer track</div><p>Case study publishes, framed on the ladder: which rung the customer started on, which rung they're on now.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="scorecard">
+  <div class="wrap">
+    <div class="part-kicker rv">05 &middot; The scorecard</div>
+    <h2 class="part-h rv">A six-week plan isn't done until it says how we'd know it worked.</h2>
+    <p class="part-lede rv">Three owners, three sets of metrics. This is the section I'd bring to the launch review, not the one I'd wait to be asked for.</p>
+
+    <div class="score-grid rv">
+      <div class="score-col">
+        <div class="score-lab dev">Developer</div>
+        <ul class="score-list">
+          <li><span class="m">MCP activations</span><span class="d">accounts that connect an agent within 30 days</span></li>
+          <li><span class="m">OAuth completions</span><span class="d">started vs. finished authorization</span></li>
+          <li><span class="m">SDK adoption via AI prompts</span><span class="d">integrations started through the Claude, Cursor, Copilot flows</span></li>
+          <li><span class="m">Docs CTR</span><span class="d">click-through on the MCP quickstart from the changelog</span></li>
+        </ul>
+      </div>
+      <div class="score-col">
+        <div class="score-lab mkt">Marketer</div>
+        <ul class="score-list">
+          <li><span class="m">AI Journey adoption</span><span class="d">share of new Journeys built with AI assist</span></li>
+          <li><span class="m">Draft acceptance rate</span><span class="d">AI drafts sent with no edits vs. rewritten</span></li>
+          <li><span class="m">AI-generated sends</span><span class="d">share of total send volume touched by OneSignal AI</span></li>
+          <li><span class="m">Time-to-launch</span><span class="d">campaign build time, before and after AI assist</span></li>
+        </ul>
+      </div>
+      <div class="score-col">
+        <div class="score-lab biz">Business</div>
+        <ul class="score-list">
+          <li><span class="m">AI feature adoption</span><span class="d">share of the install base with AI turned on</span></li>
+          <li><span class="m">Enterprise expansion</span><span class="d">accounts moving to Professional or Enterprise after adoption</span></li>
+          <li><span class="m">Self-serve conversion</span><span class="d">free to paid lift among AI-adopting accounts</span></li>
+          <li><span class="m">Net revenue retention</span><span class="d">movement among the AI-adopting cohort vs. the base</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="score-note rv">These are the metrics I'd own, not the ones I'd hand off. A PMM who ships a launch plan without a way to grade it is asking someone else to decide if the work succeeded.</p>
+  </div>
+</section>
+
+<section class="part" id="enablement">
+  <div class="wrap">
+    <div class="part-kicker rv">06 &middot; Enablement</div>
+    <h2 class="part-h rv">The two assets sales will actually ask for in week one.</h2>
+    <p class="part-lede rv">A technical FAQ for the buyer whose security team gets looped in, and a battlecard for the rep who's about to hear "we're already looking at Braze."</p>
+
+    <div class="faq rv">
+      <div class="faq-card">
+        <div class="faq-q">What can an agent actually do through the MCP Server?</div>
+        <div class="faq-a">Per OneSignal's own description, the server spans messaging, users and subscriptions, segments, templates, exports, and analytics, reachable by any MCP-compatible agent with OAuth-scoped access.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">Can an agent send a message without a human approving it?</div>
+        <div class="faq-a">OneSignal's public materials describe marketers setting strategy, goals, and guardrails, with autonomy earned in stages. The exact default approval step for a first send isn't detailed publicly.</div>
+        <span class="faq-flag">FLAG: confirm with product before this goes external</span>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">Which agents is this built for?</div>
+        <div class="faq-a">OneSignal names Claude, ChatGPT, Cursor, and Copilot as supported clients, on top of the open MCP standard, so the list isn't closed to those four.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">Does this replace the existing SDKs?</div>
+        <div class="faq-a">No. The MCP Server is additive, for agent-driven operation of the dashboard layer. Android, iOS, Flutter, React Native, Expo, and Unity SDKs remain the integration path for in-app delivery.</div>
+      </div>
+    </div>
+
+    <div class="bc rv">
+      <h3 class="bc-h3" style="padding:20px 20px 0;">Battlecard: what a rep hears, and what to say back</h3>
+      <table>
+        <tr><th>Competitor</th><th>What they'll say</th><th>How we respond</th><th>Proof</th></tr>
+        <tr><td class="tool">Braze</td><td>"Sage AI already does this."</td><td>Sage AI helps you plan sends. OneSignal AI drafts them, and the MCP Server lets any agent you already use run the workflow.</td><td>Braze reporting shows marketers still write the copy themselves; Sage AI doesn't generate content autonomously.</td></tr>
+        <tr><td class="tool">MoEngage</td><td>"Merlin AI is more advanced."</td><td>Fair on native behavioral analytics depth. The counter is ecosystem openness and a lower cost of entry for teams outgrowing a push-first tool.</td><td>Merlin AI Studio runs predictive send-time and channel agents; no announced open agent protocol.</td></tr>
+        <tr><td class="tool">CleverTap</td><td>"CleverAI already branches journeys with AI."</td><td>Similar journey-AI territory. The differentiator is that any MCP-compatible agent can operate OneSignal, not just its own console.</td><td>IntelliNODE covers AI journey branching and predictive segmentation; no equivalent open MCP layer announced.</td></tr>
+      </table>
+      <p class="bc-note">Competitor claims sourced from their own marketing and third-party comparison coverage published in 2026. Verify Braze and CleverTap's current AI roadmaps before this goes into a live deck, competitive claims move fast.</p>
+    </div>
+
+    <div class="obj rv">
+      <h3 class="bc-h3">Top objections, and the answer I'd hand sales</h3>
+      <div class="obj-grid">
+        <div class="obj-card">
+          <div class="obj-q">"We already use Braze AI."</div>
+          <div class="obj-a">Braze gives you AI inside Braze. OneSignal gives you AI access through any MCP-compatible agent, Claude, ChatGPT, Cursor, or Copilot, so the workflow lives where your team already works.</div>
+        </div>
+        <div class="obj-card">
+          <div class="obj-q">"Our security team won't let an agent send messages."</div>
+          <div class="obj-a">It doesn't have to, on day one. Rung two is drafting only, with a human approving every send. Autonomy is staged, and OAuth scopes what the agent can touch.</div>
+        </div>
+        <div class="obj-card">
+          <div class="obj-q">"We're too small for agentic AI."</div>
+          <div class="obj-a">You don't start at rung five. Rung two just drafts copy and builds a segment on request, available from the Growth tier, not a future enterprise add-on.</div>
+        </div>
+        <div class="obj-card">
+          <div class="obj-q">"How is this different from writing copy in ChatGPT?"</div>
+          <div class="obj-a">ChatGPT can write you a headline. The MCP Server connects an agent directly to your live segments and Journeys, so the draft becomes a scheduled send, not a doc you paste in.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="devkit">
+  <div class="wrap">
+    <div class="part-kicker rv">07 &middot; The developer asset</div>
+    <h2 class="part-h rv">The developer track shouldn't just be discussed. Here's what I'd hand them.</h2>
+    <p class="part-lede rv">A one-page quickstart and the shape of a tool call, illustrative of how OneSignal describes the MCP Server working, not a copy of its real API reference.</p>
+
+    <div class="devkit-grid rv">
+      <div class="oauth-flow">
+        <div class="oauth-lab">Authorization, in four steps</div>
+        <div class="oauth-steps">
+          <div class="oauth-step"><span class="n">1</span>Agent requests access to a OneSignal app</div>
+          <div class="oauth-arrow">&darr;</div>
+          <div class="oauth-step"><span class="n">2</span>Marketer approves scopes in an OAuth consent screen</div>
+          <div class="oauth-arrow">&darr;</div>
+          <div class="oauth-step"><span class="n">3</span>OneSignal issues a scoped token to the agent</div>
+          <div class="oauth-arrow">&darr;</div>
+          <div class="oauth-step"><span class="n">4</span>Agent calls MCP tools within those scopes only</div>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-lab">Illustrative tool call, shape only</div>
+        <pre>{
+  "tool": "onesignal.segments.create",
+  "scope": "segments:write",
+  "input": {
+    "name": "Signed up, no activation, 7d",
+    "app_id": "{{app_id}}",
+    "filters": [
+      { "field": "last_session", "relation": ">", "value": "7d" },
+      { "field": "amount_spent", "relation": "=", "value": "0" }
+    ]
+  }
+}</pre>
+      </div>
+    </div>
+    <p class="devkit-note rv">This is what I'd want on the docs page a developer lands on from the changelog: the trust boundary in four steps, and one concrete example of what an agent is actually calling. Not a paragraph promising it's "secure."</p>
+  </div>
+</section>
+
+<section class="part" id="proof">
+  <div class="wrap">
+    <div class="part-kicker rv">08 &middot; The proof</div>
+    <h2 class="part-h rv">The ladder needs a customer at the top of it, not just a diagram.</h2>
+    <p class="part-lede rv">OneSignal has already published outcomes that make the ladder concrete. I'd lead the launch's proof section with these, not with a benchmark chart.</p>
+
+    <div class="proof-grid rv">
+      <div class="proof-card">
+        <div class="proof-num">+43%</div>
+        <div class="proof-co">Cashea</div>
+        <div class="proof-d">First-month activation lift, fintech app, cited by OneSignal as an outcome the Autonomous Lifecycle Marketing vision is built to compound.</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">28,000+</div>
+        <div class="proof-co">letgo</div>
+        <div class="proof-d">Dormant users reactivated from a single campaign, marketplace app.</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">+22%</div>
+        <div class="proof-co">BetterMe</div>
+        <div class="proof-d">Retention lift, health and wellness app.</div>
+      </div>
+    </div>
+
+    <div class="proof-asset rv">
+      <div class="lab">Asset concept, not published copy</div>
+      <h4>"Cashea didn't adopt an AI feature. They moved up a rung."</h4>
+      <p>A case study framed on the ladder rather than the feature: where Cashea's lifecycle team started (manual campaign building), what they handed to OneSignal AI first (drafting, not sending), and what the 43% activation lift actually measures. This reuses proof OneSignal already has and gives the ladder concept a face, which is what turns rung five from a slide into something a prospect believes is reachable.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="work" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="part-kicker rv">Selected work</div>
+    <h2 class="part-h rv">Selected Product Marketing Work</h2>
+    <p class="part-lede rv">Five pieces chosen for what they share with this brief: developer-facing platforms, lifecycle and retention thinking, and messaging built for two audiences at once.</p>
+
+    <div class="work-grid rv">
+      <a class="wcard" href="https://bhanuexcalibur.github.io/Lifesight/" target="_blank" rel="noopener">
+        <div class="tag">Martech &middot; Attribution</div>
+        <h4>Lifesight</h4>
+        <p>Marketing measurement and always-on campaign ROI, audited for how a growth team would actually read it.</p>
+        <div class="go">View the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></div>
+      </a>
+      <a class="wcard" href="https://bhanuexcalibur.github.io/Stripe/" target="_blank" rel="noopener">
+        <div class="tag">Developer platform</div>
+        <h4>Stripe</h4>
+        <p>API-first positioning for a platform with the same dual audience problem: engineers who integrate it, finance teams who buy it.</p>
+        <div class="go">View the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></div>
+      </a>
+      <a class="wcard" href="https://bhanuexcalibur.github.io/ChargeBee/" target="_blank" rel="noopener">
+        <div class="tag">B2B SaaS &middot; Subscription</div>
+        <h4>ChargeBee</h4>
+        <p>Lifecycle and tiered-pricing messaging for a subscription platform, the same self-serve to enterprise arc OneSignal runs.</p>
+        <div class="go">View the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></div>
+      </a>
+      <a class="wcard" href="https://bhanuexcalibur.github.io/Shippo/" target="_blank" rel="noopener">
+        <div class="tag">Developer platform &middot; API</div>
+        <h4>Shippo</h4>
+        <p>Another API-first product marketed to the engineer who ships it and the operator who depends on it.</p>
+        <div class="go">View the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></div>
+      </a>
+      <a class="wcard" href="https://bhanuexcalibur.github.io/Razorpay/" target="_blank" rel="noopener">
+        <div class="tag">Fintech &middot; Consumer scale</div>
+        <h4>Razorpay</h4>
+        <p>High-volume, mobile-first product marketing for a platform operating at the kind of scale OneSignal's own customer base lives at.</p>
+        <div class="go">View the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-name">Bhanu Excalibur</div>
+        <div class="foot-role">Product Marketing</div>
+      </div>
+      <div class="foot-links">
+        <a class="foot-link" href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          LinkedIn
+        </a>
+        <a class="foot-link" href="mailto:bhanukumar0902@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4V4zm0 0l8 8 8-8"/></svg>
+          Email
+        </a>
+        <a class="foot-link" href="https://drive.google.com/file/d/1luCqGjx6Uzo1VII8faAsjpGYZPkv29WK/view?usp=sharing" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6"/></svg>
+          Resume
+        </a>
+        <a class="foot-link" href="https://bhanuexcalibur.github.io" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg>
+          Portfolio
+        </a>
+      </div>
+    </div>
+    <div class="foot-note">Figures on this page are drawn from OneSignal's public job description, product documentation, and 2026 press coverage of the OneSignal AI and MCP Server launch, cited inline where relevant. Competitor claims are sourced from public marketing and third-party comparisons and should be reverified before external use.</div>
+  </div>
+</footer>
+
+<script>
+// reveal on scroll
+const rvEls = document.querySelectorAll('.rv');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:0.12});
+rvEls.forEach(el=>io.observe(el));
+
+// ---- MCP hero widget ----
+(function(){
+  const promptStr = "Find users who dropped off after signup and re-engage them.";
+  const textEl = document.getElementById('mcpText');
+  const steps = Array.from(document.querySelectorAll('.mcp-step'));
+  const resultEl = document.getElementById('mcpResult');
+  const replayBtn = document.getElementById('mcpReplay');
+  let running = false;
+
+  function typeText(cb){
+    textEl.textContent = '';
+    let i = 0;
+    const t = setInterval(()=>{
+      textEl.textContent = promptStr.slice(0,i+1);
+      i++;
+      if(i >= promptStr.length){ clearInterval(t); cb && cb(); }
+    }, 22);
+  }
+
+  function resetSteps(){
+    steps.forEach(s=>{ s.classList.remove('on','done'); });
+    resultEl.classList.remove('on');
+  }
+
+  function runSequence(){
+    if(running) return;
+    running = true;
+    resetSteps();
+    typeText(()=>{
+      let idx = 0;
+      function next(){
+        if(idx > 0) steps[idx-1].classList.remove('on');
+        if(idx > 0) steps[idx-1].classList.add('done');
+        if(idx < steps.length){
+          steps[idx].classList.add('on');
+          idx++;
+          setTimeout(next, 480);
+        } else {
+          setTimeout(()=>{ resultEl.classList.add('on'); running = false; }, 220);
+        }
+      }
+      setTimeout(next, 200);
+    });
+  }
+
+  replayBtn.addEventListener('click', runSequence);
+
+  // auto-demo shortly after paint
+  setTimeout(runSequence, 450);
+})();
+
+// ---- ladder interaction ----
+(function(){
+  const data = [
+    { you: "Build every segment, write every message, schedule every send. OneSignal is delivery infrastructure underneath your decisions.",
+      ai: "Delivers what you built, reliably, across push, email, SMS, and in-app. No opinions yet." },
+    { you: "Set the goal and the brand voice, then review what comes back before it ships.",
+      ai: "Drafts push, email, SMS, and in-app copy on request, and can build a segment or a Journey when asked." },
+    { you: "Approve or reject what's surfaced. You're no longer the one finding the opportunity.",
+      ai: "Proactively flags drop-off and at-risk segments, proposes a Journey to address them, waits for your go-ahead." },
+    { you: "Set the strategy, the goals, and the guardrails once, up front.",
+      ai: "Executes campaigns inside those guardrails without a per-send approval, reporting back on what it did." },
+    { you: "Supply goals, context, and approvals only when OneSignal AI needs a real decision.",
+      ai: "Plans and runs the lifecycle program end to end, from segment to send to report, escalating only at decision points." }
+  ];
+  const rungs = Array.from(document.querySelectorAll('.rung'));
+  const youEl = document.getElementById('ladderYou');
+  const aiEl = document.getElementById('ladderAi');
+  rungs.forEach(r=>{
+    r.addEventListener('click', ()=>{
+      rungs.forEach(x=>x.classList.remove('active'));
+      r.classList.add('active');
+      const d = data[Number(r.dataset.r)];
+      youEl.textContent = d.you;
+      aiEl.textContent = d.ai;
+    });
+  });
+})();
+</script>
+</body>
+</html>
